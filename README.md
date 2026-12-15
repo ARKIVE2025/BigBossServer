@@ -1,9 +1,11 @@
-# BIG BOSS // Work Interface — Command Deck
+# XTRIX — Jack In
 
-D.L.'s personal day-to-day HUD for ARKIVE2025's repos and projects, plus daily health (mental + physical) and a Today panel. Managed by Cliff (Muse).
+Marketing site for XTRIX, a mobile browser stealth game currently in development.
 
-- `index.html` — the HUD (single file; the `hud-state` JSON block inside is the machine-readable source of truth)
-- `manifest.webmanifest`, `sw.js`, `icon.svg` — PWA install + offline shell
-- `CHANGE_NOTES.md` — pointer only: XTRIX change notes live in `CHANGE_NOTES.md` in ARKIVE2025/Xtris
+The page introduces the hidden Agent host, Trace, CODE vision, decoys and hiding, the Meridian, The Chair, the Switchboard, and the reviewed Freed Runner idea. It intentionally has no game link, signup, price, or release timing.
 
-Live via GitHub Pages. Installable on mobile from the live URL.
+- `index.html` — the complete marketing page
+- `assets/xtrix-logo.svg` — the original XTRIX neural-jack X mark
+- `manifest.webmanifest`, `sw.js`, `icon.svg` — install and offline shell
+
+2026-12-14 rebuild note: D.L. approved replacing the former personal site presentation with original XTRIX marketing only. The proprietary LICENSE is preserved, prior work remains in Git history, and no browser-saved entries are cleared by this site. D.L. still needs to verify the new page on his phone.
