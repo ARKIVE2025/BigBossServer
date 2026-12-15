@@ -1,12 +1,12 @@
 {
-  "name": "XTRIX — Jack In",
-  "short_name": "XTRIX",
-  "description": "A mobile browser stealth game in development.",
+  "name": "Big Boss Work Interface",
+  "short_name": "Big Boss",
+  "description": "Your day-to-day HUD: repos, projects, health, quick links.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#031007",
-  "theme_color": "#031007",
+  "background_color": "#02060d",
+  "theme_color": "#02060d",
   "icons": [
     {
       "src": "icon.svg",
