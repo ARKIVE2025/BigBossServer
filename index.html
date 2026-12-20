@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   BIG BOSS // Work Interface — Command Deck
-  D.L.'s personal day-to-day HUD. Managed by Bruno (Muse).
+  D.L.'s personal day-to-day HUD. Managed by Luna (Muse).
   The <script id="hud-state"> JSON block near the end of
   this file is the machine-readable source of truth for repos and projects.
   When updating this HUD, edit that block AND the
@@ -905,7 +905,7 @@
   <div class="cmd-bar">
     <span class="cmd-prompt">BIG BOSS ▷</span>
     <div class="cmd-input">
-      <input type="text" id="cmdInput" placeholder='Ask Bruno anything — or try "status", "ethel", "health"...' autocomplete="off" />
+      <input type="text" id="cmdInput" placeholder='Ask Luna anything — or try "status", "ethel", "health"...' autocomplete="off" />
     </div>
     <div class="btn-grp">
       <button class="btn ghost" id="transmitBtn" type="button">▷ Transmit</button>
@@ -1114,11 +1114,11 @@
     sel.addEventListener('change', sync); sync();
   });
 
-  /* ---------- ASKS FOR BRUNO (saved on this device) ---------- */
+  /* ---------- ASKS FOR LUNA (saved on this device) ---------- */
   /* Anything typed in the transmission slot that is not a quick command
-     is saved here as an ask for Bruno. Asks persist in local storage and
+     is saved here as an ask for Luna. Asks persist in local storage and
      are baked into the hud-state block when the HUD is downloaded, so the
-     downloaded file carries them to Bruno. */
+     downloaded file carries them to Luna. */
   var ASKS_KEY = 'bigboss-hud-asks-v1';
   var hudAsks = [];
   var savedAsks = null;
@@ -1142,7 +1142,7 @@
     var head = document.createElement('p');
     head.className = 'mini-head';
     head.style.marginTop = '0';
-    head.textContent = 'Asks waiting for Bruno (' + hudAsks.length + ')';
+    head.textContent = 'Asks waiting for Luna (' + hudAsks.length + ')';
     panel.appendChild(head);
     hudAsks.forEach(function(ask, i){
       var row = document.createElement('div');
@@ -1166,7 +1166,7 @@
     });
     var note = document.createElement('p');
     note.style.cssText = "margin:8px 0 0;font-size:.74rem;color:var(--ink-faint);font-family:'Share Tech Mono',monospace;letter-spacing:.06em;";
-    note.textContent = 'SAVED ON THIS DEVICE · DOWNLOAD HUD BAKES ASKS INTO THE FILE FOR BRUNO';
+    note.textContent = 'SAVED ON THIS DEVICE · DOWNLOAD HUD BAKES ASKS INTO THE FILE FOR LUNA';
     panel.appendChild(note);
   }
   renderAsks();
@@ -1207,7 +1207,7 @@
       persistAsks();
       cmdInput.value = '';
       saveAll();
-      showResponse('Saved for Bruno — ' + hudAsks.length + (hudAsks.length === 1 ? ' ask' : ' asks') + ' waiting. Download HUD bakes them into the file for him.', 'boss');
+      showResponse('Saved for Luna — ' + hudAsks.length + (hudAsks.length === 1 ? ' ask' : ' asks') + ' waiting. Download HUD bakes them into the file for her.', 'boss');
     }
   }
   function showResponse(msg, cls){
@@ -1263,7 +1263,7 @@
     if(cBoot){ cBoot.classList.remove('done'); cBoot.style.display=''; }
     var cLog = clone.querySelector('#bootLog'); if(cLog) cLog.innerHTML = '';
     var cResp = clone.querySelector('#cmdResponse'); if(cResp) cResp.classList.remove('show');
-    // bake asks into the hud-state block so the file carries them to Bruno
+    // bake asks into the hud-state block so the file carries them to Luna
     var cState = clone.querySelector('#hud-state');
     if(cState){
       try{
@@ -1292,14 +1292,14 @@
 })();
 </script>
 
-<!-- HUD connectivity: machine-readable state. Bruno reads and updates this block. -->
+<!-- HUD connectivity: machine-readable state. Luna reads and updates this block. -->
 <script type="application/json" id="hud-state">
 {
   "hud": "BIG BOSS // Work Interface — Command Deck",
-  "manager": "Bruno (Muse)",
+  "manager": "Luna (Muse)",
   "owner": "ARKIVE2025",
-  "version": 6,
-  "lastSynced": "2026-12-11",
+  "version": 7,
+  "lastSynced": "2026-12-20",
   "repos": [
     {
       "name": "GALAXY-DRE",
