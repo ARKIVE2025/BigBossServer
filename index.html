@@ -564,42 +564,14 @@
         <div class="tel-row"><span class="lab">NET</span><div class="tel-bar"><i id="telNet"></i></div><span class="val" id="valNet">—</span></div>
       </div>
 
-      <div class="panel gold-edge">
-        <div class="p-head"><h3>Health Check</h3><span class="tag ok">DAILY</span></div>
-        <p class="mini-head" style="margin-top:0;">Blood pressure</p>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <div class="field" style="flex:1;margin:0;">
-            <label for="bp-sys">Top (sys)</label>
-            <input type="text" id="bp-sys" inputmode="numeric" placeholder="120" value="" />
-          </div>
-          <span style="color:var(--ink-faint);font-size:1.2rem;padding-top:18px;">/</span>
-          <div class="field" style="flex:1;margin:0;">
-            <label for="bp-dia">Bottom (dia)</label>
-            <input type="text" id="bp-dia" inputmode="numeric" placeholder="80" value="" />
-          </div>
-        </div>
-        <p style="margin:6px 0 0;font-size:.74rem;color:var(--ink-faint);font-family:'Share Tech Mono',monospace;letter-spacing:.06em;">GENERAL GUIDE: UNDER 120/80 IS NORMAL · 120–129 / UNDER 80 IS ELEVATED</p>
-        <p class="mini-head">Water intake</p>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <button class="btn ghost" id="waterMinus" type="button" style="min-width:2.6rem;">−</button>
-          <div class="field" style="flex:1;margin:0;">
-            <label for="water-glasses">Glasses today (8 oz each)</label>
-            <input type="number" id="water-glasses" min="0" max="16" step="1" value="0" />
-          </div>
-          <button class="btn" id="waterPlus" type="button" style="min-width:2.6rem;">+ 1</button>
-        </div>
-        <div class="tel-bar" style="margin-top:10px;"><i id="waterBar" style="width:0%"></i></div>
-        <p style="margin:6px 0 0;font-size:.78rem;color:var(--ink-dim);font-weight:600;"><span id="waterText">0 of 8 glasses</span> · goal 8 a day</p>
-        <p style="margin:6px 0 0;font-size:.74rem;color:var(--ink-faint);font-family:'Share Tech Mono',monospace;letter-spacing:.06em;">TAP +1 EACH TIME YOU FINISH A GLASS · AUTO-SAVES ON THIS DEVICE</p>
-      </div>
     </div>
 
     <!-- ============ CENTER COLUMN ============ -->
     <div class="center-col">
 
-      <!-- HEALTH + TODAY -->
-      <section aria-label="Health and today">
-        <div class="grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <!-- MEN'S HEALTH -->
+      <section aria-label="Men's health">
+        <div class="grid-2" style="display:grid;grid-template-columns:1fr;gap:14px;">
           <div class="panel gold-edge">
             <div class="p-head">
               <div>
@@ -615,30 +587,9 @@
               <button class="btn" id="factNext" type="button">Next fact ›</button>
               <span id="factCount" style="color:var(--ink-faint);font-family:'Share Tech Mono',monospace;font-size:.74rem;letter-spacing:.08em;"></span>
             </div>
-            <p style="margin:10px 0 0;font-size:.74rem;color:var(--ink-faint);font-family:'Share Tech Mono',monospace;letter-spacing:.06em;">GENERAL INFORMATION ONLY · NOT MEDICAL ADVICE · YOUR BP + WATER TRACKER IS IN THE LEFT RAIL</p>
+            <p style="margin:10px 0 0;font-size:.74rem;color:var(--ink-faint);font-family:'Share Tech Mono',monospace;letter-spacing:.06em;">GENERAL INFORMATION ONLY · NOT MEDICAL ADVICE</p>
           </div>
 
-          <div class="panel">
-            <div class="p-head">
-              <div>
-                <h3 style="font-size:.92rem;">TODAY</h3>
-                <div class="role" style="color:var(--ink-dim);">What matters today — nothing here moves until you call it</div>
-              </div>
-              <span class="tag">DAY TO DAY</span>
-            </div>
-            <div class="field">
-              <label for="td-focus">Today's focus</label>
-              <input type="text" id="td-focus" placeholder="One thing to get done today" value="" />
-            </div>
-            <div class="field">
-              <label for="td-priority">Top priority</label>
-              <input type="text" id="td-priority" placeholder="The one thing that can't wait" value="" />
-            </div>
-            <div class="field">
-              <label for="td-notes">Notes</label>
-              <input type="text" id="td-notes" placeholder="Anything else for today" value="" />
-            </div>
-          </div>
         </div>
         <style>@media (max-width:720px){ .grid-2{ grid-template-columns:1fr !important; } }</style>
       </section>
@@ -961,6 +912,7 @@
   function saveAll(){
     try{
       var out = {};
+      try{ out = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'); }catch(e){ out = {}; }
       document.querySelectorAll('input, select, textarea').forEach(function(el){
         if(el.id) out[el.id] = el.value;
       });
@@ -1041,7 +993,7 @@
     ['Colon health', 'Colorectal cancer screening is now recommended starting at age 45 for most men. Caught early through screening, it is one of the most preventable cancers.'],
     ['Mental health', 'Men are far less likely than women to seek help for depression, and far more likely to die by suicide. Talking to a doctor or a trusted person is a strength move, not a weakness.'],
     ['Alcohol', 'For men, heavy drinking means more than 14 drinks a week or more than 4 in a day. Cutting back lowers blood pressure and improves sleep within weeks.'],
-    ['Water', 'Even mild dehydration can hurt focus, mood, and physical performance. Pale-yellow urine is a simple sign you are drinking enough — the water tracker here helps.'],
+    ['Water', 'Even mild dehydration can hurt focus, mood, and physical performance. Pale-yellow urine is a simple sign you are drinking enough — keeping water nearby helps.'],
     ['Diabetes', 'Type 2 diabetes often develops silently for years. A simple A1C blood test, recommended for most men from age 35, catches it early when it is most reversible.'],
     ['Checkups', 'A yearly checkup catches the quiet stuff: blood pressure, cholesterol, blood sugar, and vaccines. Most of what shortens men\'s lives is preventable or treatable when found early.']
   ];
@@ -1095,7 +1047,7 @@
     '<span class="ok">[REP]</span> partnerships line active',
         '<span class="cy">[SYS]</span> HUD layer calibrated',
     '<span class="ok">[NET]</span> remote access verified',
-    '<span class="gold">[HLT]</span> daily health check-in ready'
+    '<span class="gold">[HLT]</span> mens health facts ready'
   ];
   var streamEl = document.getElementById('stream');
   function pushStream(){
@@ -1195,9 +1147,9 @@
       return;
     }
     if(q === 'health'){
-      var el = document.querySelector('[aria-label="Health and today"]');
+      var el = document.querySelector('[aria-label="Men\'s health"]');
       if(el){ el.scrollIntoView({behavior:'smooth', block:'center'}); }
-      showResponse('Men\'s health facts are at the top, and your blood pressure and water tracker is in the left rail.', 'boss');
+      showResponse('Men\'s health facts are at the top.', 'boss');
       return;
     }
     if(hit && q.split(/\s+/).length <= 2){
@@ -1222,23 +1174,6 @@
   transmitBtn.addEventListener('click', transmit);
   cmdInput.addEventListener('keydown', function(e){ if(e.key==='Enter'){ transmit(); } });
 
-  /* ---------- WATER COUNTER ---------- */
-  var waterInput = document.getElementById('water-glasses');
-  var waterBar = document.getElementById('waterBar');
-  var waterText = document.getElementById('waterText');
-  function syncWater(){
-    var n = Math.max(0, Math.min(16, parseInt(waterInput.value, 10) || 0));
-    waterInput.value = n;
-    var pct = Math.min(100, Math.round(n / 8 * 100));
-    if(waterBar) waterBar.style.width = pct + '%';
-    if(waterText) waterText.textContent = n + ' of 8 glasses';
-  }
-  var waterPlus = document.getElementById('waterPlus');
-  var waterMinus = document.getElementById('waterMinus');
-  if(waterPlus) waterPlus.addEventListener('click', function(){ waterInput.value = (parseInt(waterInput.value, 10) || 0) + 1; syncWater(); saveAll(); });
-  if(waterMinus) waterMinus.addEventListener('click', function(){ waterInput.value = (parseInt(waterInput.value, 10) || 0) - 1; syncWater(); saveAll(); });
-  if(waterInput) waterInput.addEventListener('change', syncWater);
-  syncWater();
 
   /* ---------- DOWNLOAD (edits baked in) ---------- */
   document.getElementById('downloadBtn').addEventListener('click', function(){
@@ -1301,7 +1236,7 @@
   "hud": "BIG BOSS // Work Interface — Command Deck",
   "manager": "Luna (Muse)",
   "owner": "ARKIVE2025",
-  "version": 8,
+  "version": 9,
   "lastSynced": "2026-12-20",
   "repos": [
     {
@@ -1429,7 +1364,7 @@
   "health": {
     "bp": "",
     "waterGlasses": 0,
-    "note": "BP and water live on the device only; rotating men's health facts replaced the old check-in fields on 2026-12-08"
+    "note": "Health Check and Today removed 2026-12-20; men's health facts remain; saved device entries preserved"
   },
   "autosave": "localStorage key bigboss-hud-v3 — this device/browser only; Download HUD is the backup / move-to-another-device copy"
 }
