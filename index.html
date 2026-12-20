@@ -149,12 +149,11 @@
     content:""; position:absolute; top:0; left:24px; right:24px; height:1px;
     background:linear-gradient(90deg, transparent, var(--cyan), transparent); opacity:.6;
   }
-  .reactor{ width:88px; height:88px; flex:0 0 auto; position:relative; }
-  .reactor svg{ width:100%; height:100%; display:block; filter:drop-shadow(0 0 16px rgba(89,215,255,.6)); position:relative; z-index:2; pointer-events:none; }
-  .luna-avatar{ position:absolute; inset:13px; border-radius:50%; overflow:hidden; z-index:1;
-    border:2px solid rgba(240,182,74,.75); box-shadow:0 0 18px rgba(89,215,255,.55), inset 0 0 0 2px rgba(2,6,13,.35); background:#fff; }
-  .luna-avatar img{ width:100%; height:100%; display:block; object-fit:cover; }
-  @media (max-width:720px){ .reactor{ width:72px; height:72px; } .luna-avatar{ inset:11px; } }
+  .reactor{ width:84px; height:142px; flex:0 0 auto; position:relative; }
+  .luna-avatar{ position:absolute; inset:0; border-radius:14px; overflow:hidden; z-index:1;
+    border:2px solid rgba(89,215,255,.8); box-shadow:0 0 20px rgba(89,215,255,.55), 0 0 0 1px rgba(240,182,74,.45), inset 0 0 0 2px rgba(2,6,13,.2); background:#fff; }
+  .luna-avatar img{ width:100%; height:100%; display:block; object-fit:contain; }
+  @media (max-width:720px){ .reactor{ width:64px; height:108px; } }
   .spin-slow{ transform-origin:50% 50%; animation:spin 22s linear infinite; }
   .spin-rev{ transform-origin:50% 50%; animation:spinr 14s linear infinite; }
   .spin-mid{ transform-origin:50% 50%; animation:spin 9s linear infinite; }
@@ -517,27 +516,7 @@
   <!-- ================= COMMAND HEADER ================= -->
   <header class="cmd">
     <div class="reactor">
-      <div class="luna-avatar"><img src="luna-avatar.svg" alt="Luna" title="Luna" width="512" height="512" /></div>
-      <svg viewBox="0 0 120 120" aria-hidden="true">
-        <circle cx="60" cy="60" r="58" fill="none" stroke="rgba(89,215,255,.16)" stroke-width="1.5"/>
-        <g class="spin-slow">
-          <circle cx="60" cy="60" r="52" fill="none" stroke="#59d7ff" stroke-width="2.5" stroke-dasharray="14 9" opacity=".8"/>
-          <circle cx="60" cy="60" r="56" fill="none" stroke="rgba(89,215,255,.35)" stroke-width="1" stroke-dasharray="2 4"/>
-        </g>
-        <g class="spin-rev">
-          <circle cx="60" cy="60" r="44" fill="none" stroke="#f0b64a" stroke-width="2" stroke-dasharray="5 7" opacity=".85"/>
-          <circle cx="60" cy="60" r="38" fill="none" stroke="rgba(89,215,255,.5)" stroke-width="1.5" stroke-dasharray="26 10"/>
-        </g>
-        <g class="spin-mid">
-          <circle cx="60" cy="60" r="30" fill="none" stroke="rgba(189,239,255,.6)" stroke-width="1" stroke-dasharray="3 6"/>
-        </g>
-        <g class="pulse">
-          <circle cx="60" cy="60" r="21" fill="rgba(89,215,255,.16)"/>
-          <polygon points="60,42 76,70 44,70" fill="none" stroke="#bdefff" stroke-width="2.5" stroke-linejoin="round"/>
-          <polygon points="60,48 70,66 50,66" fill="none" stroke="rgba(189,239,255,.7)" stroke-width="1.5" stroke-linejoin="round"/>
-          <circle cx="60" cy="60" r="7.5" fill="#eafcff"/>
-        </g>
-      </svg>
+      <div class="luna-avatar"><img src="luna-full.svg" alt="Luna full avatar" title="Luna" width="455" height="770" /></div>
     </div>
     <div class="title-block">
       <p class="sys-line">BIG BOSS WORK INTERFACE // COMMAND DECK <span class="blink">●</span> ONLINE</p>
@@ -1242,7 +1221,7 @@
   "hud": "BIG BOSS // Work Interface — Command Deck",
   "manager": "Luna (Muse)",
   "owner": "ARKIVE2025",
-  "version": 10,
+  "version": 11,
   "lastSynced": "2026-12-20",
   "repos": [
     {
