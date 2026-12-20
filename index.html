@@ -149,11 +149,41 @@
     content:""; position:absolute; top:0; left:24px; right:24px; height:1px;
     background:linear-gradient(90deg, transparent, var(--cyan), transparent); opacity:.6;
   }
-  .reactor{ width:70px; height:160px; flex:0 0 auto; position:relative; }
+  .reactor{ width:110px; height:133px; flex:0 0 auto; position:relative; }
   .luna-avatar{ position:absolute; inset:0; border-radius:14px; overflow:hidden; z-index:1;
     border:2px solid rgba(89,215,255,.8); box-shadow:0 0 20px rgba(89,215,255,.55), 0 0 0 1px rgba(240,182,74,.45), inset 0 0 0 2px rgba(2,6,13,.2); background:#fff; }
   .luna-avatar img{ width:100%; height:100%; display:block; object-fit:contain; }
-  @media (max-width:720px){ .reactor{ width:54px; height:124px; } }
+
+  /* Luna working animation (presentational HUD status) */
+  .reactor{ animation:luna-bob 4.5s ease-in-out infinite; will-change:transform; }
+  .luna-avatar{ animation:luna-glow 3.2s ease-in-out infinite; }
+  .luna-avatar::after{ content:""; position:absolute; left:0; right:0; top:-22%; height:22%;
+    background:linear-gradient(180deg, transparent, rgba(89,215,255,.38), rgba(240,182,74,.22), transparent);
+    animation:luna-scan 3.6s ease-in-out infinite; pointer-events:none; }
+  @keyframes luna-bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-3px); } }
+  @keyframes luna-glow{
+    0%,100%{ box-shadow:0 0 16px rgba(89,215,255,.45), 0 0 0 1px rgba(240,182,74,.4); }
+    50%{ box-shadow:0 0 30px rgba(89,215,255,.85), 0 0 0 1px rgba(240,182,74,.65); } }
+  @keyframes luna-scan{ 0%{ top:-22%; opacity:0; } 18%{ opacity:1; } 55%{ top:100%; opacity:1; } 72%,100%{ top:100%; opacity:0; } }
+  .luna-status{ display:flex; align-items:center; gap:8px; margin:8px 0 0; min-height:1.1em;
+    font-family:"Share Tech Mono", monospace; font-size:.68rem; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--cyan, #59d7ff); white-space:nowrap; overflow:hidden; }
+  .luna-eq{ display:inline-flex; align-items:flex-end; gap:2px; height:11px; flex:0 0 auto; }
+  .luna-eq i{ width:3px; height:100%; background:var(--cyan, #59d7ff); border-radius:1px;
+    transform-origin:bottom; animation:luna-eq 1.1s ease-in-out infinite; }
+  .luna-eq i:nth-child(2){ animation-delay:.18s; background:var(--gold, #f0b64a); }
+  .luna-eq i:nth-child(3){ animation-delay:.36s; }
+  .luna-eq i:nth-child(4){ animation-delay:.54s; background:var(--gold, #f0b64a); }
+  @keyframes luna-eq{ 0%,100%{ transform:scaleY(.3); } 50%{ transform:scaleY(1); } }
+  .luna-dots i{ font-style:normal; animation:luna-dot 1.5s ease-in-out infinite; }
+  .luna-dots i:nth-child(2){ animation-delay:.25s; }
+  .luna-dots i:nth-child(3){ animation-delay:.5s; }
+  @keyframes luna-dot{ 0%,100%{ opacity:.2; } 50%{ opacity:1; } }
+  @media (prefers-reduced-motion: reduce){
+    .reactor,.luna-avatar,.luna-avatar::after,.luna-eq i,.luna-dots i{ animation:none !important; }
+    .luna-avatar::after{ display:none; }
+  }
+  @media (max-width:720px){ .reactor{ width:82px; height:99px; } }
   .spin-slow{ transform-origin:50% 50%; animation:spin 22s linear infinite; }
   .spin-rev{ transform-origin:50% 50%; animation:spinr 14s linear infinite; }
   .spin-mid{ transform-origin:50% 50%; animation:spin 9s linear infinite; }
@@ -516,12 +546,13 @@
   <!-- ================= COMMAND HEADER ================= -->
   <header class="cmd">
     <div class="reactor">
-      <div class="luna-avatar"><img src="luna-full.svg" alt="Luna full avatar" title="Luna" width="380" height="958" /></div>
+      <div class="luna-avatar"><img src="luna-waist.svg" alt="Luna waist-up avatar" title="Luna" width="380" height="460" /></div>
     </div>
     <div class="title-block">
       <p class="sys-line">BIG BOSS WORK INTERFACE // COMMAND DECK <span class="blink">●</span> ONLINE</p>
       <h1>WORK <span class="accent">INTERFACE</span> <span class="gold">//</span> <span class="gold">BIG BOSS</span></h1>
       <p class="subtitle">Your repos, your projects, your day — one command surface. Managed by Luna.</p>
+      <p class="luna-status"><span class="luna-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="lunaStatusText">LUNA // MONITORING REPOS</span><span class="luna-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>
     </div>
     <div class="clock-block">
       <div class="clock" id="clock">--:--:--</div>
@@ -1221,7 +1252,7 @@
   "hud": "BIG BOSS // Work Interface — Command Deck",
   "manager": "Luna (Muse)",
   "owner": "ARKIVE2025",
-  "version": 13,
+  "version": 14,
   "lastSynced": "2026-12-20",
   "repos": [
     {
@@ -1358,6 +1389,22 @@
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   navigator.serviceWorker.register("sw.js").catch(function(){});
 }
+</script>
+
+<script>
+/* Luna working status cycle (HUD display only) */
+(function(){
+  var el = document.getElementById('lunaStatusText');
+  if(!el) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var lines = ['LUNA // MONITORING REPOS','LUNA // CHECKING PROJECTS','LUNA // SCANNING COMMAND DECK','LUNA // STANDING BY'];
+  var i = 0;
+  setInterval(function(){
+    if(document.hidden) return;
+    i = (i + 1) % lines.length;
+    el.textContent = lines[i];
+  }, 3000);
+})();
 </script>
 </body>
 </html>
