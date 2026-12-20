@@ -1,5 +1,5 @@
 // Big Boss work HUD offline shell
-const CACHE = 'big-boss-hud-v3-luna-20261220';
+const CACHE = 'big-boss-hud-v4-homeystark-20261220';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
