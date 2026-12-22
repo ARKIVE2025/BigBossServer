@@ -1,9 +1,10 @@
 # BIG BOSS // Work Interface — Command Deck
 
-D.L.'s personal day-to-day HUD for ARKIVE2025's repos and projects, plus daily health (mental + physical) and a Today panel. Managed by Cliff (Muse).
+Personal work HUD for ARKIVE2025's repos and projects, plus rotating men's health facts and quick links. Managed by Luna (Muse).
+
+Fake/simulated and stale sections were removed on 2026-12-21. What remains is real: project and repository links, quick access, a live clock, rotating health facts, and a Download HUD button for an offline copy.
 
 - `index.html` — the HUD (single file; the `hud-state` JSON block inside is the machine-readable source of truth)
-- `manifest.webmanifest`, `sw.js`, `icon.svg` — PWA install + offline shell
-- `CHANGE_NOTES.md` — pointer only: XTRIX change notes live in `CHANGE_NOTES.md` in ARKIVE2025/Xtris
+- `manifest.webmanifest`, `sw.js`, `icon.svg`, `luna-avatar.svg`, `luna-waist.svg`, `luna-full.svg` — PWA install + offline shell
 
-Live via GitHub Pages. Installable on mobile from the live URL.
+Live via GitHub Pages at https://arkive2025.github.io/BigBossServer/ — installable on mobile from the live URL.

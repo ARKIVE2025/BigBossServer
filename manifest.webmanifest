@@ -1,7 +1,7 @@
 {
   "name": "Big Boss Work Interface",
   "short_name": "Big Boss",
-  "description": "Your day-to-day HUD: repos, projects, health, quick links.",
+  "description": "Your work HUD: repos, projects, health facts, quick links.",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
