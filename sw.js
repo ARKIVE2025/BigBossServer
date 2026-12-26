@@ -1,5 +1,5 @@
 // Big Boss work HUD offline shell
-const CACHE = 'big-boss-hud-v14-luna-current-20261225';
+const CACHE = 'big-boss-hud-v15-luna-blue-hud-20261226';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'luna-avatar.svg', 'luna-full.svg', 'luna-waist.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
